@@ -1,0 +1,404 @@
+```html
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>తంగెళ్ళ వారి వివాహ ఆహ్వాన పత్రిక - పెద్దబాబు & జయశ్రీ</title>
+    
+    <!-- Tailwind CSS for responsive layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Noto Serif Telugu & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --maroon-deep: #4A0404;
+            --maroon-rich: #6B0A0A;
+            --silk-cream: #FFFBF2;
+            --gold-antique: #D4AF37;
+            --gold-light: #F3E5AB;
+        }
+
+        body {
+            font-family: 'Noto Serif Telugu', serif;
+            background-color: var(--maroon-deep);
+            color: var(--maroon-deep);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Silk Cream Card Texture & Royal Border */
+        .royal-card {
+            background-color: var(--silk-cream);
+            background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px);
+            background-size: 20px 20px;
+            border: 3px solid var(--gold-antique);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 0 6px var(--silk-cream), inset 0 0 0 8px var(--gold-antique);
+        }
+
+        /* Gold Metallic Text Gradient */
+        .gold-text {
+            background: linear-gradient(135deg, #B8860B 0%, #D4AF37 45%, #F3E5AB 50%, #D4AF37 55%, #996515 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-banner-text {
+            background: linear-gradient(to right, #F3E5AB, #D4AF37, #F3E5AB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Floating Petals Container */
+        #petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -10%;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.75;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0px);
+                opacity: 0.85;
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) translateX(25px);
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg) translateX(-20px);
+                opacity: 0;
+            }
+        }
+
+        /* Gentle Pulse for Map Button */
+        .btn-royal {
+            background: linear-gradient(135deg, #6B0A0A 0%, #4A0404 100%);
+            border: 2px solid var(--gold-antique);
+            color: var(--gold-light);
+            transition: all 0.3s ease;
+        }
+
+        .btn-royal:hover, .btn-royal:active {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+            background: linear-gradient(135deg, #800D0D 0%, #590606 100%);
+        }
+
+        /* Countdown Box Styling */
+        .countdown-box {
+            background: linear-gradient(180deg, #6B0A0A 0%, #4A0404 100%);
+            border: 1.5px solid var(--gold-antique);
+            box-shadow: 0 6px 15px rgba(74, 4, 4, 0.25);
+        }
+    </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:py-10 sm:px-6 flex flex-col items-center justify-center relative">
+
+    <!-- Floating Flower Petals Layer -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- Main Invitation Card Container -->
+    <main class="w-full max-w-2xl royal-card rounded-2xl p-5 sm:p-10 relative z-10 text-center">
+        
+        <!-- Top Corner Gold Filigree Ornaments (SVG) -->
+        <div class="flex justify-between items-start w-full mb-2">
+            <svg class="w-10 h-10 sm:w-14 sm:h-14 text-[#D4AF37]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M12 52V20C12 15.5817 15.5817 12 20 12H52" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="20" cy="20" r="4" fill="currentColor"/>
+                <path d="M20 28C24.4183 28 28 24.4183 28 20" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+
+            <!-- Auspicious Header Invocation -->
+            <div class="pt-1 sm:pt-2 px-2">
+                <p class="text-xs sm:text-sm font-semibold tracking-wider text-[#6B0A0A]">
+                    శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు
+                </p>
+                <!-- Sacred Kalash / Temple Motif SVG -->
+                <div class="my-3 flex justify-center">
+                    <svg class="w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Temple Gopuram Silhouette & Auspicious Swastik/Lotus -->
+                        <circle cx="40" cy="40" r="36" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="3 3"/>
+                        <path d="M40 12L46 24H34L40 12Z" fill="#D4AF37"/>
+                        <path d="M31 26H49L53 36H27L31 26Z" fill="#6B0A0A" stroke="#D4AF37" stroke-width="1.5"/>
+                        <path d="M24 38H56L60 50H20L24 38Z" fill="#6B0A0A" stroke="#D4AF37" stroke-width="1.5"/>
+                        <rect x="22" y="52" width="36" height="8" rx="2" fill="#D4AF37"/>
+                        <circle cx="40" cy="44" r="3" fill="#F3E5AB"/>
+                    </svg>
+                </div>
+            </div>
+
+            <svg class="w-10 h-10 sm:w-14 sm:h-14 text-[#D4AF37] transform scale-x-[-1]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M12 52V20C12 15.5817 15.5817 12 20 12H52" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="20" cy="20" r="4" fill="currentColor"/>
+                <path d="M20 28C24.4183 28 28 24.4183 28 20" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+        </div>
+
+        <!-- Main Title Banner -->
+        <div class="bg-[#6B0A0A] border-2 border-[#D4AF37] rounded-xl py-3 px-4 sm:py-4 sm:px-6 mb-6 shadow-md">
+            <h1 class="text-xl sm:text-3xl font-bold gold-banner-text leading-snug">
+                తంగెళ్ళ వారి వివాహ ఆహ్వాన పత్రిక
+            </h1>
+        </div>
+
+        <!-- Ornamental Gold Divider -->
+        <div class="flex items-center justify-center gap-3 my-5">
+            <div class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-[#D4AF37]"></div>
+            <span class="text-[#D4AF37] text-lg">❖</span>
+            <div class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-[#D4AF37]"></div>
+        </div>
+
+        <!-- Bride & Groom Section -->
+        <section class="space-y-6 my-6">
+            <!-- Groom Details -->
+            <div class="bg-white/70 border border-[#D4AF37]/60 rounded-xl p-4 sm:p-6 shadow-sm">
+                <span class="inline-block text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#6B0A0A] bg-[#F3E5AB]/70 px-3 py-1 rounded-full mb-2">
+                    వరుడు
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#4A0404] my-1">
+                    చి. తంగెళ్ళ పెద్దబాబు
+                </h2>
+                <p class="text-sm sm:text-base text-[#5C1A1A] leading-relaxed mt-2">
+                    <span class="font-semibold">శ్రీ తంగెళ్ళ గణపతి ప్రసాద్</span> &amp; 
+                    <span class="font-semibold">శ్రీమతి తంగెళ్ళ శ్రీ జ్యోతి</span><br>
+                    <span class="text-xs sm:text-sm text-[#6B0A0A] font-medium">(మూలలంక గ్రామపంచాయతీ ప్రెసిడెంట్)</span><br>
+                    దంపతుల పుత్రుడు
+                </p>
+            </div>
+
+            <!-- Auspicious "Weds" Emblem -->
+            <div class="flex items-center justify-center my-2">
+                <div class="w-12 h-12 rounded-full bg-[#6B0A0A] border-2 border-[#D4AF37] flex items-center justify-center shadow-md">
+                    <span class="text-[#F3E5AB] font-bold text-base sm:text-lg">శుభ</span>
+                </div>
+            </div>
+
+            <!-- Bride Details -->
+            <div class="bg-white/70 border border-[#D4AF37]/60 rounded-xl p-4 sm:p-6 shadow-sm">
+                <span class="inline-block text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#6B0A0A] bg-[#F3E5AB]/70 px-3 py-1 rounded-full mb-2">
+                    వధువు
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#4A0404] my-1">
+                    చి.ల.సౌ. కళా జయశ్రీ
+                </h2>
+                <p class="text-sm sm:text-base text-[#5C1A1A] leading-relaxed mt-2">
+                    <span class="font-semibold">శ్రీ కళా భాస్కర్</span> &amp; 
+                    <span class="font-semibold">శ్రీమతి తులసి</span><br>
+                    దంపతుల పుత్రిక
+                </p>
+            </div>
+        </section>
+
+        <!-- Ornamental Gold Divider -->
+        <div class="flex items-center justify-center gap-3 my-6">
+            <div class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-[#D4AF37]"></div>
+            <span class="text-[#D4AF37] text-lg">❖</span>
+            <div class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-[#D4AF37]"></div>
+        </div>
+
+        <!-- Muhurtham (Wedding Date & Time) Section -->
+        <section class="bg-[#6B0A0A] text-[#FFFBF2] border-2 border-[#D4AF37] rounded-2xl p-5 sm:p-7 my-6 shadow-lg">
+            <h3 class="text-lg sm:text-xl font-bold text-[#F3E5AB] mb-2">
+                ✦ సుముహూర్తం ✦
+            </h3>
+            <p class="text-xl sm:text-2xl font-bold text-white mt-2">
+                ఫిబ్రవరి 20, రాత్రి 10:00 గంటలకు
+            </p>
+            <p class="text-xs sm:text-sm text-[#F3E5AB]/90 font-cinzel tracking-wider mt-1">
+                FEBRUARY 20 • 10:00 PM
+            </p>
+
+            <!-- Live Countdown Timer -->
+            <div class="mt-5 pt-4 border-t border-[#D4AF37]/40">
+                <p class="text-xs sm:text-sm text-[#F3E5AB] mb-3">వివాహ వేడుకకు ఇంకా...</p>
+                <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+                    <div class="countdown-box rounded-xl p-2 sm:p-3">
+                        <span id="days" class="block text-xl sm:text-2xl font-bold text-[#F3E5AB] font-cinzel">00</span>
+                        <span class="text-[11px] sm:text-xs text-white/90">రోజులు</span>
+                    </div>
+                    <div class="countdown-box rounded-xl p-2 sm:p-3">
+                        <span id="hours" class="block text-xl sm:text-2xl font-bold text-[#F3E5AB] font-cinzel">00</span>
+                        <span class="text-[11px] sm:text-xs text-white/90">గంటలు</span>
+                    </div>
+                    <div class="countdown-box rounded-xl p-2 sm:p-3">
+                        <span id="minutes" class="block text-xl sm:text-2xl font-bold text-[#F3E5AB] font-cinzel">00</span>
+                        <span class="text-[11px] sm:text-xs text-white/90">నిమిషాలు</span>
+                    </div>
+                    <div class="countdown-box rounded-xl p-2 sm:p-3">
+                        <span id="seconds" class="block text-xl sm:text-2xl font-bold text-[#F3E5AB] font-cinzel">00</span>
+                        <span class="text-[11px] sm:text-xs text-white/90">సెకన్లు</span>
+                    </div>
+                </div>
+                <p id="wedding-status" class="hidden text-base sm:text-lg font-bold text-[#F3E5AB] mt-3">
+                    శుభ వివాహ వేడుక ప్రారంభమైనది!
+                </p>
+            </div>
+        </section>
+
+        <!-- Venue Section -->
+        <section class="bg-white/80 border-2 border-[#D4AF37] rounded-2xl p-5 sm:p-7 my-6 shadow-sm">
+            <div class="flex justify-center mb-2">
+                <!-- Location Pin Icon -->
+                <svg class="w-8 h-8 text-[#6B0A0A]" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-[#6B0A0A] mb-2">
+                వివాహ వేదిక
+            </h3>
+            <p class="text-base sm:text-lg font-semibold text-[#4A0404] leading-relaxed">
+                శ్రీ పెద్దింట్లమ్మ అమ్మవారి ఆలయం,<br>
+                మూలలంక, కలిదిండి మండలం,<br>
+                ఏలూరు జిల్లా.
+            </p>
+
+            <!-- Google Maps Button -->
+            <div class="mt-5">
+                <a href="https://www.google.com/maps/search/?api=1&query=Peddintlamma+Temple+Mulalanka+Kalidindi+Eluru+District" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="btn-royal inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm sm:text-base font-semibold shadow-md">
+                    <svg class="w-5 h-5 text-[#F3E5AB]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span>Google Maps లో వేదిక చూడండి</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Ornamental Gold Divider -->
+        <div class="flex items-center justify-center gap-3 my-6">
+            <div class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-[#D4AF37]"></div>
+            <span class="text-[#D4AF37] text-lg">❖</span>
+            <div class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-[#D4AF37]"></div>
+        </div>
+
+        <!-- Footer Family Invitation Note -->
+        <footer class="pt-2 pb-4">
+            <p class="text-sm sm:text-base font-medium text-[#6B0A0A] mb-1">
+                మీ రాకనే కోరే...
+            </p>
+            <p class="text-lg sm:text-xl font-bold text-[#4A0404]">
+                తంగెళ్ళ మరియు కళా కుటుంబ సభ్యులు
+            </p>
+        </footer>
+
+        <!-- Bottom Corner Gold Filigree Ornaments -->
+        <div class="flex justify-between items-end w-full mt-2">
+            <svg class="w-10 h-10 sm:w-14 sm:h-14 text-[#D4AF37] transform scale-y-[-1]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M12 52V20C12 15.5817 15.5817 12 20 12H52" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="20" cy="20" r="4" fill="currentColor"/>
+            </svg>
+
+            <svg class="w-10 h-10 sm:w-14 sm:h-14 text-[#D4AF37] transform scale-[-1]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 60V16C4 9.37258 9.37258 4 16 4H60" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M12 52V20C12 15.5817 15.5817 12 20 12H52" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="20" cy="20" r="4" fill="currentColor"/>
+            </svg>
+        </div>
+    </main>
+
+    <script>
+        // 1. Live Countdown Timer targeting February 20, 2027 at 10:00 PM IST
+        function updateCountdown() {
+            try {
+                // Target date: Feb 20, 2027 22:00:00 IST (+05:30)
+                const weddingDate = new Date("2027-02-20T22:00:00+05:30").getTime();
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                const daysEl = document.getElementById("days");
+                const hoursEl = document.getElementById("hours");
+                const minutesEl = document.getElementById("minutes");
+                const secondsEl = document.getElementById("seconds");
+                const countdownContainer = document.getElementById("countdown");
+                const statusEl = document.getElementById("wedding-status");
+
+                if (distance <= 0) {
+                    if (countdownContainer) countdownContainer.classList.add("hidden");
+                    if (statusEl) statusEl.classList.remove("hidden");
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+                if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+                if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+                if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+            } catch (err) {
+                console.error("Countdown error:", err);
+            }
+        }
+
+        // 2. Gentle Floating Flower Petals Effect (Marigold & Rose tones)
+        function createPetals() {
+            try {
+                const container = document.getElementById("petals-container");
+                if (!container) return;
+
+                const colors = ["#D4AF37", "#F3E5AB", "#E67E22", "#C0392B"];
+                const petalCount = 18;
+
+                for (let i = 0; i < petalCount; i++) {
+                    const petal = document.createElement("div");
+                    petal.classList.add("petal");
+
+                    const size = Math.random() * 10 + 8; // 8px to 18px
+                    const left = Math.random() * 100; // 0% to 100%
+                    const duration = Math.random() * 8 + 9; // 9s to 17s
+                    const delay = Math.random() * 10; // 0s to 10s
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+
+                    petal.style.width = `${size}px`;
+                    petal.style.height = `${size}px`;
+                    petal.style.left = `${left}%`;
+                    petal.style.backgroundColor = color;
+                    petal.style.animationDuration = `${duration}s`;
+                    petal.style.animationDelay = `-${delay}s`;
+
+                    container.appendChild(petal);
+                }
+            } catch (err) {
+                console.error("Petals animation error:", err);
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            createPetals();
+        });
+    </script>
+</body>
+</html>
+```
